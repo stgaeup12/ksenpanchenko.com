@@ -7,7 +7,7 @@
 export const siteConfig = {
   // Personal & Header Information
   profile: {
-    name: "Ksen Panchenko",
+    name: "Salman Saifi",
     role: "UX/UI & Product Designer",
     location: "Dublin, Ireland",
     timeZone: "Europe/Dublin",
