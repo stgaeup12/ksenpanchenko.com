@@ -45,20 +45,20 @@ export const siteConfig = {
   // Selected Work / Case Studies
   cases: [
     {
-      id: "skybiz",
+      id: "hrm",
       num: "01",
-      title: "SkyBiz",
+      title: "HRM Portal",
       category: "FinTech · Brand book · Website",
       tools: "Figma · Illustrator · Photoshop",
       desc: "Online business services for small businesses, freelancers and startups in the USA — making numbers feel light.",
       bg: "linear-gradient(180deg, #75c2ec 0%, #b9e3f9 100%)",
       type: "video",
       video: {
-        webm: "/images/cases/skybiz/site.webm",
-        mp4: "/images/cases/skybiz/site.mp4",
-        poster: "/images/cases/skybiz/site-poster.webp"
+        webm: "/images/cases/hrm/site.webm",
+        mp4: "/images/cases/hrm/site.mp4",
+        poster: "/images/cases/hrm/site-poster.webp"
       },
-      link: "/work/skybiz"
+      link: "/work/hrm"
     },
     {
       id: "emerald24",
