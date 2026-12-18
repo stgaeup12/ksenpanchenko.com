@@ -48,9 +48,9 @@ export const siteConfig = {
       id: "hrm",
       num: "01",
       title: "HRM Portal",
-      category: "FinTech · Brand book · Website",
-      tools: "Figma · Illustrator · Photoshop",
-      desc: "Online business services for small businesses, freelancers and startups in the USA — making numbers feel light.",
+      category: "Enterprise UX · Design System · Web App",
+      tools: "Figma · Design System · Prototyping",
+      desc: "End-to-end recruitment & talent acquisition portal for Sharda Corporation — bringing clarity, speed, and human focus to hiring.",
       bg: "linear-gradient(180deg, #75c2ec 0%, #b9e3f9 100%)",
       type: "video",
       video: {
