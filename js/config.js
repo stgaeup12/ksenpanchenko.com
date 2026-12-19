@@ -48,15 +48,15 @@ export const siteConfig = {
       id: "hrm",
       num: "01",
       title: "HRM Portal",
-      category: "Enterprise UX · Design System · Web App",
+      category: "Sharda University · Enterprise UX & Design System",
       tools: "Figma · Design System · Prototyping",
-      desc: "End-to-end recruitment & talent acquisition portal for Sharda Corporation — bringing clarity, speed, and human focus to hiring.",
+      desc: "Internal talent acquisition & recruitment portal for Sharda University — unifying faculty, staff, and campus hiring in one workspace.",
       bg: "linear-gradient(180deg, #75c2ec 0%, #b9e3f9 100%)",
       type: "video",
       video: {
         webm: "/images/cases/hrm/site.webm",
         mp4: "/images/cases/hrm/site.mp4",
-        poster: "/images/cases/hrm/site-poster.webp"
+        poster: "/images/cases/hrm/site-poster.png"
       },
       link: "/work/hrm"
     },
