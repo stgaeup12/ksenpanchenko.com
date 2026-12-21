@@ -56,7 +56,7 @@ export const siteConfig = {
       video: {
         webm: "/images/cases/hrm/site.webm",
         mp4: "/images/cases/hrm/site.mp4",
-        poster: "/images/cases/hrm/site-poster.png"
+        poster: "/images/cases/hrm/site-poster.webp"
       },
       link: "/work/hrm"
     },
