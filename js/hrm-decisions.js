@@ -250,6 +250,22 @@
       );
     }).join('');
 
+    var mobCardsHTML = DECISIONS.map(function (d) {
+      return (
+        '<article class="hrm-dec__mcard">' +
+          '<div class="hrm-dec__mmedia">' +
+            '<div class="hrm-dec__win">' + renderWindow(d) + '</div>' +
+          '</div>' +
+          '<div class="hrm-dec__mt">' +
+            '<span class="hrm-dec__mtitle">' + d.tab + '<span class="hrm-dec__mdot" aria-hidden="true"></span></span>' +
+            '<span class="hrm-dec__mnum">' + d.num + '</span>' +
+          '</div>' +
+          '<p class="hrm-dec__mdesc">' + d.desc + '</p>' +
+          '<span class="tag text-label-tag">Focus <span class="tag__secondary">' + d.tag + '</span></span>' +
+        '</article>'
+      );
+    }).join('');
+
     sec.innerHTML =
       '<div class="hrm-dec__pin">' +
         '<div class="hrm-dec__layout">' +
@@ -270,6 +286,16 @@
             '<div class="hrm-dec__win" role="tabpanel">' + renderWindow(DECISIONS[0]) + '</div>' +
           '</div>' +
         '</div>' +
+      '</div>' +
+      '<div class="hrm-dec__mob">' +
+        '<div class="hrm-dec__mtop">' +
+          '<h2 class="text-heading-section hrm-dec__heading">Design decisions</h2>' +
+          '<div class="hrm-dec__mhead">' +
+            '<span class="tag text-label-tag">' + DECISIONS.length + ' decisions</span>' +
+            '<span class="hrm-dec__mcount" aria-hidden="true">01 / 0' + DECISIONS.length + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hrm-dec__mrail">' + mobCardsHTML + '</div>' +
       '</div>';
 
     var notes = document.createElement('section');
@@ -365,6 +391,25 @@
     });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
+
+    var mrail = sec.querySelector('.hrm-dec__mrail');
+    var mcount = sec.querySelector('.hrm-dec__mcount');
+    if (mrail && mcount) {
+      var mraf = 0;
+      mrail.addEventListener('scroll', function () {
+        if (mraf) return;
+        mraf = requestAnimationFrame(function () {
+          mraf = 0;
+          var cards = mrail.querySelectorAll('.hrm-dec__mcard');
+          var mid = mrail.scrollLeft + mrail.clientWidth * 0.4;
+          var best = 0;
+          for (var i = 0; i < cards.length; i++) {
+            if (cards[i].offsetLeft <= mid) best = i;
+          }
+          mcount.textContent = DECISIONS[best].num + ' / 0' + DECISIONS.length;
+        });
+      }, { passive: true });
+    }
   }
 
   function tryMount() {
