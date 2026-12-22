@@ -720,41 +720,44 @@ html[data-theme="dark"] .hrm-notes__kicker {
 
   .hrm-dec__mrail {
     display: flex;
-    align-items: stretch;
-    gap: 12px;
+    flex-direction: column;
+    gap: 24px;
     margin-top: 20px;
-    padding: 0 var(--layout-page-margin, 16px) 8px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 var(--layout-page-margin, 16px);
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .hrm-dec__mrail::-webkit-scrollbar {
-    display: none;
+    padding: 0 var(--layout-page-margin, 16px) 16px;
+    overflow: visible;
   }
 
   .hrm-dec__mcard {
-    flex: 0 0 min(88%, 420px);
-    scroll-snap-align: start;
+    position: -webkit-sticky;
+    position: sticky;
+    top: calc(var(--component-nav-height, 56px) + 12px);
+    background: var(--color-bg-page, #f1f0ec);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 16px;
+    padding: 12px 12px 16px;
+    box-shadow: 0 -10px 30px -18px rgb(20 20 20 / 0.18);
     display: flex;
     flex-direction: column;
     gap: 8px;
     color: inherit;
+    box-sizing: border-box;
+    width: 100%;
   }
+
+  .hrm-dec__mcard:nth-child(2) { top: calc(var(--component-nav-height, 56px) + 24px); }
+  .hrm-dec__mcard:nth-child(3) { top: calc(var(--component-nav-height, 56px) + 36px); }
+  .hrm-dec__mcard:nth-child(4) { top: calc(var(--component-nav-height, 56px) + 48px); }
+  .hrm-dec__mcard:nth-child(5) { top: calc(var(--component-nav-height, 56px) + 60px); }
 
   .hrm-dec__mmedia {
     position: relative;
-    border-radius: var(--radius-media, 16px);
+    border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--color-border-subtle);
     background: linear-gradient(180deg, #75c2ec 0%, #b9e3f9 100%);
-    padding: 12px;
+    padding: 10px;
     box-sizing: border-box;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
   }
 
   .hrm-dec__mmedia .hrm-dec__win {

@@ -396,15 +396,15 @@
     var mcount = sec.querySelector('.hrm-dec__mcount');
     if (mrail && mcount) {
       var mraf = 0;
-      mrail.addEventListener('scroll', function () {
-        if (mraf) return;
+      window.addEventListener('scroll', function () {
+        if (window.innerWidth >= 1024 || mraf) return;
         mraf = requestAnimationFrame(function () {
           mraf = 0;
           var cards = mrail.querySelectorAll('.hrm-dec__mcard');
-          var mid = mrail.scrollLeft + mrail.clientWidth * 0.4;
           var best = 0;
           for (var i = 0; i < cards.length; i++) {
-            if (cards[i].offsetLeft <= mid) best = i;
+            var r = cards[i].getBoundingClientRect();
+            if (r.top <= 160) best = i;
           }
           mcount.textContent = DECISIONS[best].num + ' / 0' + DECISIONS.length;
         });
