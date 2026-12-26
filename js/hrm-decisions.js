@@ -44,7 +44,7 @@
       num: '03',
       tab: 'Action-first dashboard',
       winTitle: 'hrm-portal / dashboard · triage',
-      desc: 'Paired top-line KPI totals with a high-contrast Sharda #17479E Action Required queue for immediate daily triage.',
+      desc: 'Paired top-line KPI totals with a high-contrast Sharda Blue Action Required queue for immediate daily triage.',
       cat: 'Prioritization · Daily workflow',
       tag: 'Urgent tasks surfaced',
       beforeBadge: 'Passive metrics',
@@ -58,7 +58,7 @@
       visualType: 'img',
       img: '/images/cases/hrm/shot-07.webp',
       alt: 'HRM Portal Recruitment Pipeline and Action Required panel',
-      change: 'Added a Sharda #17479E task queue with live counts and direct arrows.',
+      change: 'Added a Sharda Blue task queue with live counts and direct arrows.',
       result: 'Turns the dashboard from a passive report into an actionable morning queue.'
     },
     {
@@ -202,9 +202,10 @@
   }
 
   function renderWindow(item) {
+    var isWide = item.img && item.img.indexOf('shot-07') !== -1;
     var visual = item.visualType === 'compare'
-      ? '<div class="hrm-dec__visual">' + compareHTML() + '</div>'
-      : '<div class="hrm-dec__visual"><img src="' + item.img + '" alt="' + item.alt + '" loading="eager"/></div>';
+      ? '<div class="hrm-dec__visual hrm-dec__visual--compare">' + compareHTML() + '</div>'
+      : '<div class="hrm-dec__visual' + (isWide ? ' hrm-dec__visual--wide' : '') + '"><img src="' + item.img + '" alt="' + item.alt + '" loading="eager"/></div>';
 
     return (
       '<div class="hrm-dec__bar" aria-hidden="true"><i></i><i></i><i></i><span class="hrm-dec__bar-title">' + item.winTitle + '</span></div>' +
@@ -270,6 +271,7 @@
       '<div class="hrm-dec__pin">' +
         '<div class="hrm-dec__layout">' +
           '<aside class="hrm-dec__left">' +
+            '<span class="tag text-label-tag hrm-dec__sec-tag">04 · Design decisions</span>' +
             '<h2 class="text-heading-section hrm-dec__heading">Design decisions</h2>' +
             '<ol class="hrm-dec__index" role="tablist" aria-label="Design decisions">' + listHTML + '</ol>' +
             '<div class="hrm-dec__info">' +
@@ -289,6 +291,7 @@
       '</div>' +
       '<div class="hrm-dec__mob">' +
         '<div class="hrm-dec__mtop">' +
+          '<span class="tag text-label-tag hrm-dec__sec-tag">04 · Design decisions</span>' +
           '<h2 class="text-heading-section hrm-dec__heading">Design decisions</h2>' +
           '<div class="hrm-dec__mhead">' +
             '<span class="tag text-label-tag">' + DECISIONS.length + ' decisions</span>' +
@@ -300,9 +303,9 @@
 
     var notes = document.createElement('section');
     notes.className = 'hrm-notes';
-    notes.setAttribute('aria-label', 'Discovery and key takeaway');
+    notes.setAttribute('aria-label', 'Context and learnings');
     notes.innerHTML =
-      '<h2 class="tag text-label-tag cs-h cs-h--tag hrm-notes__tag">Context · Learnings</h2>' +
+      '<h2 class="tag text-label-tag cs-h cs-h--tag hrm-notes__tag">05 · Context &amp; learnings</h2>' +
       '<div class="hrm-notes__grid">' +
         '<article class="hrm-notes__card">' +
           '<span class="hrm-notes__kicker">Brief vs. Real Insight</span>' +
@@ -366,8 +369,71 @@
       apply(targetIdx);
     }
 
+    var pinEl = sec.querySelector('.hrm-dec__pin');
+    var mobEl = sec.querySelector('.hrm-dec__mob');
+    function syncA11y() {
+      var desk = isDesktop();
+      if (pinEl) pinEl.setAttribute('aria-hidden', desk ? 'false' : 'true');
+      if (mobEl) mobEl.setAttribute('aria-hidden', desk ? 'true' : 'false');
+    }
+    syncA11y();
+
+    var progressSteps = [
+      { sel: '.cs-contents', label: '01 / 07 · Overview' },
+      { sel: '.cs-challenge', label: '02 / 07 · Challenge & approach' },
+      { sel: '.cs-brand', label: '03 / 07 · Brand identity' },
+      { sel: '#hrm-decisions', label: '04 / 07 · Design decisions' },
+      { sel: '.hrm-notes', label: '05 / 07 · Context & learnings' },
+      { sel: '.cs-pages', label: '06 / 07 · The pages' },
+      { sel: '.cs-outcome', label: '07 / 07 · Outcome' }
+    ];
+    // Upgrade gallery alt texts after hydration (zero SSR/RSC mismatch!)
+    var galleryAlts = {
+      'shot-01.webp': 'HRM Portal Dashboard with KPIs, 124-to-14 Recruitment Pipeline funnel, and Action Required queue',
+      'shot-06.webp': 'HRM Portal KPI cards detail — Total Applicants, Active Openings, Pending Reviews, and Interviews Today',
+      'shot-07.webp': 'HRM Portal Recruitment Pipeline funnel paired with Action Required task queue',
+      'shot-02.webp': 'HRM Portal Job Requisitions table with status tabs, priority badges, and hiring managers',
+      'shot-03.webp': 'HRM Portal Resume Bank with deduplicated rows, +2 source badge, and merged sources tooltip',
+      'shot-04.webp': 'HRM Portal Candidate Profile showing Merged Sources chips and latest CV metadata',
+      'shot-08.webp': 'HRM Portal Application Progress tracker and HR Screening Note detail',
+      'shot-05.webp': 'HRM Portal Interviews schedule workspace with Feedback Pending and panelist availability',
+      'shot-09.webp': 'HRM Portal Feedback Pending nudge card and Today’s Panelists live availability',
+      'shot-10.webp': 'Stakeholder quote from Ramaya Sagar, Assistant Manager at Sharda Group'
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('.cs-pages img'), function (img) {
+      var src = img.getAttribute('src') || '';
+      var m = src.match(/shot-\d+\.webp/);
+      if (m && galleryAlts[m[0]]) img.setAttribute('alt', galleryAlts[m[0]]);
+    });
+
+    function syncProgressPill() {
+      var pill = document.querySelector('.cs-progress');
+      if (!pill) return;
+      var lbl = pill.querySelector('.hrm-prog-label');
+      if (!lbl) {
+        lbl = document.createElement('span');
+        lbl.className = 'hrm-prog-label text-label-tag';
+        pill.appendChild(lbl);
+      }
+      var marker = window.innerHeight * 0.35;
+      var active = null;
+      for (var i = 0; i < progressSteps.length; i++) {
+        var el = document.querySelector(progressSteps[i].sel);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= marker) active = progressSteps[i];
+      }
+      if (active) {
+        if (lbl.textContent !== active.label) lbl.textContent = active.label;
+        lbl.style.display = 'inline-block';
+      } else {
+        lbl.style.display = 'none';
+      }
+    }
+
     var raf = 0;
     function onScroll() {
+      syncA11y();
+      syncProgressPill();
       if (!isDesktop() || raf) return;
       raf = requestAnimationFrame(function () {
         raf = 0;
@@ -391,6 +457,8 @@
     });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
+    setTimeout(syncProgressPill, 150);
+    setTimeout(syncProgressPill, 800);
 
     var mrail = sec.querySelector('.hrm-dec__mrail');
     var mcount = sec.querySelector('.hrm-dec__mcount');
