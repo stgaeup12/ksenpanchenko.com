@@ -267,6 +267,24 @@
       );
     }).join('');
 
+    var deskWinsHTML = DECISIONS.map(function (d, i) {
+      return (
+        '<div class="hrm-dec__win hrm-dec__win--layer' + (i === 0 ? ' is-active' : '') + '" data-i="' + i + '" role="tabpanel" aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
+          renderWindow(d) +
+        '</div>'
+      );
+    }).join('');
+
+    var deskInfoHTML = DECISIONS.map(function (d, i) {
+      return (
+        '<div class="hrm-dec__info-item' + (i === 0 ? ' is-active' : '') + '" data-i="' + i + '" aria-hidden="' + (i === 0 ? 'false' : 'true') + '">' +
+          '<p class="hrm-dec__desc">' + d.desc + '</p>' +
+          '<p class="hrm-dec__cat">' + d.cat + '</p>' +
+          '<div class="hrm-dec__tag-row"><span class="tag text-label-tag">Focus <span class="tag__secondary">' + d.tag + '</span></span></div>' +
+        '</div>'
+      );
+    }).join('');
+
     sec.innerHTML =
       '<div class="hrm-dec__pin">' +
         '<div class="hrm-dec__layout">' +
@@ -274,18 +292,14 @@
             '<span class="tag text-label-tag hrm-dec__sec-tag">04 · Design decisions</span>' +
             '<h2 class="text-heading-section hrm-dec__heading">Design decisions</h2>' +
             '<ol class="hrm-dec__index" role="tablist" aria-label="Design decisions">' + listHTML + '</ol>' +
-            '<div class="hrm-dec__info">' +
-              '<p class="hrm-dec__desc">' + DECISIONS[0].desc + '</p>' +
-              '<p class="hrm-dec__cat">' + DECISIONS[0].cat + '</p>' +
-              '<div class="hrm-dec__tag-row"><span class="tag text-label-tag">Focus <span class="tag__secondary">' + DECISIONS[0].tag + '</span></span></div>' +
-            '</div>' +
+            '<div class="hrm-dec__info">' + deskInfoHTML + '</div>' +
             '<div class="hrm-dec__counter-row" aria-hidden="true">' +
               '<span class="hrm-dec__big">01</span>' +
               '<span class="hrm-dec__of">/0' + DECISIONS.length + '</span>' +
             '</div>' +
           '</aside>' +
           '<div class="hrm-dec__stage">' +
-            '<div class="hrm-dec__win" role="tabpanel">' + renderWindow(DECISIONS[0]) + '</div>' +
+            '<div class="hrm-dec__stack">' + deskWinsHTML + '</div>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -323,12 +337,16 @@
     pages.parentNode.insertBefore(sec, pages);
     pages.parentNode.insertBefore(notes, pages);
 
-    var win = sec.querySelector('.hrm-dec__win');
-    var desc = sec.querySelector('.hrm-dec__desc');
-    var cat = sec.querySelector('.hrm-dec__cat');
-    var tagRow = sec.querySelector('.hrm-dec__tag-row');
+    var winLayers = Array.prototype.slice.call(sec.querySelectorAll('.hrm-dec__win--layer'));
+    var infoItems = Array.prototype.slice.call(sec.querySelectorAll('.hrm-dec__info-item'));
     var big = sec.querySelector('.hrm-dec__big');
     var tabs = Array.prototype.slice.call(sec.querySelectorAll('.hrm-dec__tab'));
+
+    // Warm-decode all desktop decision images once so fast scrolls never pop
+    winLayers.forEach(function (layer) {
+      var img = layer.querySelector('img');
+      if (img && img.decode) img.decode().catch(function () {});
+    });
 
     function isDesktop() {
       return window.innerWidth >= 1024;
@@ -343,14 +361,26 @@
         t.classList.toggle('is-active', on);
         t.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-      desc.textContent = item.desc;
-      cat.textContent = item.cat;
-      tagRow.innerHTML = '<span class="tag text-label-tag">Focus <span class="tag__secondary">' + item.tag + '</span></span>';
-      big.textContent = item.num;
-      win.style.animation = 'none';
-      void win.offsetWidth;
-      win.style.animation = '';
-      win.innerHTML = renderWindow(item);
+      winLayers.forEach(function (layer, i) {
+        var isOn = i === idx;
+        var isBefore = i < idx;
+        layer.classList.toggle('is-active', isOn);
+        layer.classList.toggle('is-prev', isBefore);
+        layer.setAttribute('aria-hidden', isOn ? 'false' : 'true');
+      });
+      infoItems.forEach(function (el, i) {
+        var isOn = i === idx;
+        el.classList.toggle('is-active', isOn);
+        el.classList.toggle('is-prev', i < idx);
+        el.setAttribute('aria-hidden', isOn ? 'false' : 'true');
+      });
+      if (big) {
+        big.classList.add('is-fade');
+        setTimeout(function () {
+          big.textContent = item.num;
+          big.classList.remove('is-fade');
+        }, 120);
+      }
     }
 
     function jumpTo(targetIdx) {

@@ -109,7 +109,29 @@
 }
 
 .hrm-dec__info {
-  margin-top: clamp(24px, 4.5vh, 48px);
+  position: relative;
+  margin-top: clamp(20px, 4vh, 44px);
+  display: grid;
+}
+
+.hrm-dec__info-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  pointer-events: none;
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.hrm-dec__info-item.is-prev {
+  transform: translate3d(0, -10px, 0);
+}
+
+.hrm-dec__info-item.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
 }
 
 .hrm-dec__desc {
@@ -154,6 +176,12 @@
   letter-spacing: -0.04em;
   color: #17479e;
   font-variant-numeric: tabular-nums;
+  transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hrm-dec__big.is-fade {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0);
 }
 
 .hrm-dec__of {
@@ -177,6 +205,13 @@
   min-width: 0;
 }
 
+.hrm-dec__stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-height: 620px;
+}
+
 .hrm-dec__win {
   width: 100%;
   height: 100%;
@@ -187,12 +222,34 @@
   box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(0 0 0 / 0.06);
   display: flex;
   flex-direction: column;
-  animation: hrmWinIn 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes hrmWinIn {
-  from { opacity: 0.2; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Pre-rendered stacked GPU cross-fade + directional glide (zero DOM swap / zero reflow!) */
+.hrm-dec__win--layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0s linear 0.5s;
+  will-change: opacity, transform;
+}
+
+.hrm-dec__win--layer.is-prev {
+  transform: translate3d(0, -18px, 0) scale(0.99);
+}
+
+.hrm-dec__win--layer.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.04s,
+              transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.04s,
+              visibility 0s linear 0s;
 }
 
 /* Exact homepage macOS top bar */
