@@ -4,22 +4,22 @@
       num: '01',
       tab: 'Source deduplication',
       winTitle: 'hrm-portal / resume-bank · deduplication',
-      desc: 'Merged repeat applications from Naukri, Indeed, LinkedIn, referrals, and walk-ins into one clean row per candidate.',
+      desc: 'Merged repeat applications from Naukri, Indeed, LinkedIn, referrals, and walk-ins into one row with a +N badge, hover tooltip, and profile history.',
       cat: 'Data clarity · Multi-portal tracking',
-      tag: 'One record per candidate',
+      tag: 'Progressive source detail',
       beforeBadge: 'Duplicate entries',
       beforeTitle: 'Same candidate repeated across portals',
       beforeNote: 'Same applicant screened multiple times',
       why: 'Applications arrived from multiple job portals into one list, repeating the same person.',
       problem: 'HR teams wasted time screening and contacting the same candidate twice.',
       wire: 'dup',
-      afterBadge: 'Deduplicated + Source',
-      afterTitle: 'Single row with a Source column',
+      afterBadge: 'Merged +2 tooltip',
+      afterTitle: 'One row with +2 badge & source history',
       visualType: 'img',
       img: '/images/cases/hrm/shot-03.webp',
-      alt: 'HRM Portal Resume Bank with deduplicated rows and Source column',
-      change: 'Unified repeat entries into one profile with a Source column and filter.',
-      result: 'Clean Resume Bank while keeping full visibility into each hiring channel.'
+      alt: 'HRM Portal Resume Bank with deduplicated rows, +2 badge, and merged sources tooltip',
+      change: 'Primary source shows with a +2 badge; hovering reveals every portal with dates (First / Latest CV), and full history lives in the profile.',
+      result: 'Clean table scan with zero lost attribution — filtering by Indeed still surfaces Priya Sharma.'
     },
     {
       num: '02',
@@ -120,9 +120,9 @@
       inner =
         '<div class="hrm-dec__w-tbl">' +
           '<div class="hrm-dec__w-tr hrm-dec__w-tr--head hrm-dec__w-tr--dense"><span>ID</span><span>Candidate</span><span>Exp</span><span>CTC</span><span>Action</span></div>' +
-          '<div class="hrm-dec__w-tr hrm-dec__w-tr--dense"><span>001</span><span>Rohan Das</span><span>9y</span><span>14.5L</span><span>Open PDF</span></div>' +
-          '<div class="hrm-dec__w-tr hrm-dec__w-tr--dense"><span>002</span><span>Priya Nair</span><span>6y</span><span>11.8L</span><span>Open PDF</span></div>' +
-          '<div class="hrm-dec__w-tr hrm-dec__w-tr--dense"><span>003</span><span>Imran Shaikh</span><span>4y</span><span>8.5L</span><span>Open PDF</span></div>' +
+          '<div class="hrm-dec__w-tr hrm-dec__w-tr--dense"><span>001</span><span>Rohan Das</span><span>8y</span><span>18.5L</span><span>Open PDF</span></div>' +
+          '<div class="hrm-dec__w-tr hrm-dec__w-tr--dense"><span>002</span><span>Priya Nair</span><span>5y</span><span>14.0L</span><span>Open PDF</span></div>' +
+          '<div class="hrm-dec__w-tr hrm-dec__w-tr--dense"><span>003</span><span>Imran Shaikh</span><span>4y</span><span>10.5L</span><span>Open PDF</span></div>' +
           '<div class="hrm-dec__w-tr hrm-dec__w-tr--dense"><span>004</span><span>Neha Agarwal</span><span>7y</span><span>12.0L</span><span>Open PDF</span></div>' +
           '<div class="hrm-dec__w-tr hrm-dec__w-tr--dense"><span>…</span><span>1,244 more</span><span>—</span><span>—</span><span>Open PDF</span></div>' +
         '</div>';
@@ -171,30 +171,30 @@
           '<div class="hrm-dec__cmp-score">96%</div>' +
           '<div class="hrm-dec__cmp-sub">Match With Requisition</div>' +
           '<div class="hrm-dec__cmp-name">Rohan Das</div>' +
-          '<div class="hrm-dec__cmp-role">Sr. Production Eng.</div>' +
-          '<div class="hrm-dec__cmp-meta"><span>Experience</span><strong>9 Years</strong></div>' +
-          '<div class="hrm-dec__cmp-tags"><span>Lean</span><span>AutoCAD</span><span>Six Sigma</span></div>' +
-          '<div class="hrm-dec__cmp-meta"><span>Expected CTC</span><strong>₹14.5 LPA</strong></div>' +
+          '<div class="hrm-dec__cmp-role">Sr. UI/UX Designer</div>' +
+          '<div class="hrm-dec__cmp-meta"><span>Experience</span><strong>8 Years</strong></div>' +
+          '<div class="hrm-dec__cmp-tags"><span>Figma</span><span>Systems</span><span>Prototyping</span></div>' +
+          '<div class="hrm-dec__cmp-meta"><span>Expected CTC</span><strong>₹18.5 LPA</strong></div>' +
           '<div class="hrm-dec__cmp-btn">Select Candidate</div>' +
         '</div>' +
         '<div class="hrm-dec__cmp-col">' +
           '<div class="hrm-dec__cmp-score">82%</div>' +
           '<div class="hrm-dec__cmp-sub">Match With Requisition</div>' +
           '<div class="hrm-dec__cmp-name">Priya Nair</div>' +
-          '<div class="hrm-dec__cmp-role">Production Engineer</div>' +
-          '<div class="hrm-dec__cmp-meta"><span>Experience</span><strong>6 Years</strong></div>' +
-          '<div class="hrm-dec__cmp-tags"><span>SAP PP</span><span>Kaizen</span></div>' +
-          '<div class="hrm-dec__cmp-meta"><span>Expected CTC</span><strong>₹11.8 LPA</strong></div>' +
+          '<div class="hrm-dec__cmp-role">Product Designer</div>' +
+          '<div class="hrm-dec__cmp-meta"><span>Experience</span><strong>5 Years</strong></div>' +
+          '<div class="hrm-dec__cmp-tags"><span>Research</span><span>Flows</span></div>' +
+          '<div class="hrm-dec__cmp-meta"><span>Expected CTC</span><strong>₹14.0 LPA</strong></div>' +
           '<div class="hrm-dec__cmp-btn">Select Candidate</div>' +
         '</div>' +
         '<div class="hrm-dec__cmp-col">' +
           '<div class="hrm-dec__cmp-score">78%</div>' +
           '<div class="hrm-dec__cmp-sub">Match With Requisition</div>' +
           '<div class="hrm-dec__cmp-name">Imran Shaikh</div>' +
-          '<div class="hrm-dec__cmp-role">Process Engineer</div>' +
+          '<div class="hrm-dec__cmp-role">UI/UX Designer</div>' +
           '<div class="hrm-dec__cmp-meta"><span>Experience</span><strong>4 Years</strong></div>' +
-          '<div class="hrm-dec__cmp-tags"><span>PLC</span><span>5S</span><span>AutoCAD</span></div>' +
-          '<div class="hrm-dec__cmp-meta"><span>Expected CTC</span><strong>₹8.5 LPA</strong></div>' +
+          '<div class="hrm-dec__cmp-tags"><span>Figma</span><span>UI Kit</span><span>QA</span></div>' +
+          '<div class="hrm-dec__cmp-meta"><span>Expected CTC</span><strong>₹10.5 LPA</strong></div>' +
           '<div class="hrm-dec__cmp-btn">Select Candidate</div>' +
         '</div>' +
       '</div>'
