@@ -331,8 +331,7 @@
           '<h3 class="hrm-notes__title">Fix ownership &amp; triage before surface polish</h3>' +
           '<p class="hrm-notes__text">Visual polish only multiplies value once each candidate has one clear record, every stage is visible, and pending follow-ups surface automatically. Next step in production would be measuring actual time-to-shortlist, duplicate drop rate, and feedback turnaround alongside engineering and HR teams.</p>' +
         '</article>' +
-      '</div>' +
-      '<p class="hrm-notes__foot">Outcomes shown here are qualitative UX improvements from design iterations; live telemetry was not tracked in the prototype phase.</p>';
+      '</div>';
 
     pages.parentNode.insertBefore(sec, pages);
     pages.parentNode.insertBefore(notes, pages);

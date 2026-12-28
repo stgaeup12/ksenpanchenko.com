@@ -9,12 +9,12 @@ export const siteConfig = {
   profile: {
     name: "Salman Saifi",
     role: "UX/UI & Product Designer",
-    location: "Dublin, Ireland",
-    timeZone: "Europe/Dublin",
+    location: "New Delhi, India",
+    timeZone: "Asia/Kolkata",
     statusText: "Available for projects",
     email: "uxsalman@gmail.com",
     avatar: "/images/home/avatar.webp",
-    cutout: "/images/kseniia-cutout.webp",
+    cutout: "/images/salman-cutout.webp",
     headline: {
       displayWord: "Design",
       italicWords: "that clicks"
@@ -219,7 +219,7 @@ export const siteConfig = {
 
   // Social Links
   socials: [
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/kseniia-panchenko-52a89814b/" },
-    { label: "Behance", url: "https://www.behance.net/panchenkokseniia" }
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/me-salman-saifi/" },
+    { label: "Behance", url: "https://www.behance.net/me_salmansaifi" }
   ]
 };
