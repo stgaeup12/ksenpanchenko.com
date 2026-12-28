@@ -1040,3 +1040,9 @@ html[data-theme="dark"] .hrm-dec__dot {
     display: none !important;
   }
 }
+
+html[data-theme="dark"] .hrm-prog-label {
+  background: rgba(18, 18, 17, 0.78);
+  color: #f1f0ec;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
