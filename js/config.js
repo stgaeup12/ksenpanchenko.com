@@ -61,20 +61,20 @@ export const siteConfig = {
       link: "/work/hrm"
     },
     {
-      id: "emerald24",
+      id: "birmaya",
       num: "02",
-      title: "Emerald24",
-      category: "FinTech · Website · Gold",
-      tools: "Figma · Jira · ChatGPT · Spline",
-      desc: "A companion bank website for business and private clients — solid as a stone, smart as a gem.",
-      bg: "radial-gradient(120% 90% at 50% 100%, #0f7d5d 0%, #056950 45%, #014132 100%)",
+      title: "Birmaya LoanOS",
+      category: "FinTech · Loan Origination · Web & Mobile",
+      tools: "Figma · Design System · Prototyping",
+      desc: "Multi-lender loan origination platform and WhatsApp-link borrower companion for Birmaya Fintech — unifying RM ops, AI doc checks, policy matching, and e-Sign.",
+      bg: "radial-gradient(120% 90% at 50% 100%, #1E7EB8 0%, #0E5A8A 48%, #083C5D 100%)",
       type: "video",
       video: {
-        webm: "/images/cases/emerald24/site-v1.webm",
-        mp4: "/images/cases/emerald24/site-v1.mp4",
-        poster: "/images/cases/emerald24/site-v1-poster.webp"
+        webm: "/images/cases/birmaya/site.webm",
+        mp4: "/images/cases/birmaya/site.mp4",
+        poster: "/images/cases/birmaya/cover.png"
       },
-      link: "/work/emerald24"
+      link: "/work/birmaya"
     },
     {
       id: "intxpay",
@@ -195,11 +195,6 @@ export const siteConfig = {
 
   // Awards & Recognition
   awards: [
-    {
-      title: "London Design Awards 2026 — Gold",
-      project: "Emerald24",
-      category: "UI Design: Web Applications / Services"
-    },
     {
       title: "CSS Design Awards",
       project: "Portfolio",

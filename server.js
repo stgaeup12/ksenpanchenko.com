@@ -1,5 +1,5 @@
 /**
- * Zero-Dependency Local Development Server
+ * Zero-Dependency Local Development Server (with HTTP Range support for video!)
  * Run with: node server.js
  * Open: http://localhost:3000
  */
@@ -38,17 +38,13 @@ const server = http.createServer((req, res) => {
 
   let filePath = path.join(ROOT, reqPath);
 
-  // If path is a directory and contains index.html, serve that
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
     filePath = path.join(filePath, 'index.html');
   }
-
-  // If path doesn't have extension and .html exists, serve that (e.g. /about -> /about.html)
   if (!path.extname(filePath) && fs.existsSync(filePath + '.html')) {
     filePath += '.html';
   }
 
-  // Check if file exists
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -58,23 +54,43 @@ const server = http.createServer((req, res) => {
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const range = req.headers.range;
+
+    if (range && (ext === '.mp4' || ext === '.webm')) {
+      const parts = range.replace(/bytes=/, '').split('-');
+      const start = parseInt(parts[0], 10);
+      const end = parts[1] ? Math.min(parseInt(parts[1], 10), stats.size - 1) : stats.size - 1;
+      if (isNaN(start) || start >= stats.size || end < start) {
+        res.writeHead(416, { 'Content-Range': `bytes */${stats.size}` });
+        res.end();
+        return;
+      }
+      res.writeHead(206, {
+        'Content-Range': `bytes ${start}-${end}/${stats.size}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': end - start + 1,
+        'Content-Type': contentType,
+        'Access-Control-Allow-Origin': '*'
+      });
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
 
     res.writeHead(200, {
       'Content-Type': contentType,
       'Content-Length': stats.size,
+      'Accept-Ranges': 'bytes',
       'Access-Control-Allow-Origin': '*',
       'Cache-Control': 'no-cache'
     });
-
-    const stream = fs.createReadStream(filePath);
-    stream.pipe(res);
+    fs.createReadStream(filePath).pipe(res);
   });
 });
 
 server.listen(PORT, () => {
-  console.log(`\n======================================================`);
-  console.log(`🚀  Portfolio Dev Server Running!`);
+  console.log('\n======================================================');
+  console.log('🚀  Portfolio Dev Server Running!');
   console.log(`    Local:   http://localhost:${PORT}`);
   console.log(`    Root:    ${ROOT}`);
-  console.log(`======================================================\n`);
+  console.log('======================================================\n');
 });
