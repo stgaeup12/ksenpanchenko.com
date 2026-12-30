@@ -83,7 +83,7 @@ export const siteConfig = {
       category: "Sharda Online · Unified EdTech OS & Design System",
       tools: "Figma · Design System · Prototyping",
       desc: "One student, one login: from enrolment to job offer — unifying Student, Faculty, and Enterprise journeys across 30 screens, Razorpay, BigBlueButton, verified credentials, jobs, and wellness.",
-      bg: "linear-gradient(135deg, #F4F6F9 0%, #F7F7F8 52%, #F6ECEA 100%)",
+      bg: "linear-gradient(180deg, #EC7A7A 0%, #F9C8C8 100%)",
       type: "video",
       video: {
         webm: "/images/cases/yucampus/site.webm",
