@@ -815,7 +815,7 @@ html[data-theme="dark"] .brm-dec__dot {
     background: var(--color-bg-page, #f1f0ec);
     border: 1px solid var(--color-border-subtle);
     border-radius: 16px;
-    padding: 10px 10px 14px;
+    padding: 10px 10px 76px;
     box-shadow: 0 -12px 30px -16px rgb(20 20 20 / 0.22);
     display: flex;
     flex-direction: column;
@@ -1174,5 +1174,28 @@ html[data-theme="dark"] .brm-prog-label {
     bottom: 8px;
     font-size: 10px;
     padding: 2px 8px;
+  }
+}
+/* System Architecture board inside 05 · Context & findings */
+.brm-arch {
+  grid-column: 4 / 13;
+  margin: 16px 0 0;
+  position: relative;
+  border-radius: var(--radius-media, 16px);
+  overflow: hidden;
+  background: linear-gradient(180deg, #EDF3F8 0%, #E4ECF6 100%);
+}
+.brm-arch img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: -2% 0;
+}
+@media (max-width: 1023px) {
+  .brm-arch {
+    grid-column: 1 / -1;
+  }
+  .brm-arch img {
+    margin: 0;
   }
 }

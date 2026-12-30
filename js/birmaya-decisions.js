@@ -322,7 +322,11 @@
           '<span class="brm-notes__kicker">Design Principles</span>' +
           '<div class="brm-principles" aria-label="Core design principles">' + principlesHTML + '</div>' +
         '</article>' +
-      '</div>';
+      '</div>' +
+      '<figure class="brm-arch" aria-label="System Architecture — 3 Coordinated Roles & 6-Step Journey">' +
+        '<img src="/images/cases/birmaya/shot-11.png" alt="Birmaya LoanOS system architecture — 3 coordinated roles (RM Web, Borrower WhatsApp Link, AI & Policy Engine) and 6-step ₹35L business loan journey" loading="lazy"/>' +
+        '<figcaption class="brm-shot-cap"><span class="brm-shot-cap__n">MAP</span>System Architecture · 3 Roles &amp; 6-Step Journey</figcaption>' +
+      '</figure>';
 
     pages.parentNode.insertBefore(sec, pages);
     pages.parentNode.insertBefore(notes, pages);
