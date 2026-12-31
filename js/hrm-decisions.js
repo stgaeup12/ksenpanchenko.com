@@ -306,7 +306,7 @@
       '<div class="hrm-dec__mob">' +
         '<div class="hrm-dec__mtop">' +
           '<span class="tag text-label-tag hrm-dec__sec-tag">04 · Design decisions</span>' +
-          '<h2 class="text-heading-section hrm-dec__heading">Design decisions</h2>' +
+          '<p class="text-heading-section hrm-dec__heading" aria-hidden="true">Design decisions</p>' +
           '<div class="hrm-dec__mhead">' +
             '<span class="tag text-label-tag">' + DECISIONS.length + ' decisions</span>' +
             '<span class="hrm-dec__mcount" aria-hidden="true">01 / 0' + DECISIONS.length + '</span>' +
@@ -319,7 +319,7 @@
     notes.className = 'hrm-notes';
     notes.setAttribute('aria-label', 'Context and learnings');
     notes.innerHTML =
-      '<h2 class="tag text-label-tag cs-h cs-h--tag hrm-notes__tag">05 · Context &amp; learnings</h2>' +
+      '<h2 class="tag text-label-tag cs-h cs-h--tag hrm-notes__tag">05 · Context &amp; findings</h2>' +
       '<div class="hrm-notes__grid">' +
         '<article class="hrm-notes__card">' +
           '<span class="hrm-notes__kicker">Brief vs. Real Insight</span>' +
@@ -412,7 +412,7 @@
       { sel: '.cs-challenge', label: '02 / 07 · Challenge & approach' },
       { sel: '.cs-brand', label: '03 / 07 · Brand identity' },
       { sel: '#hrm-decisions', label: '04 / 07 · Design decisions' },
-      { sel: '.hrm-notes', label: '05 / 07 · Context & learnings' },
+      { sel: '.hrm-notes', label: '05 / 07 · Context & findings' },
       { sel: '.cs-pages', label: '06 / 07 · The pages' },
       { sel: '.cs-outcome', label: '07 / 07 · Outcome' }
     ];

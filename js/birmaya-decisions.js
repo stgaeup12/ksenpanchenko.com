@@ -283,7 +283,7 @@
       '<div class="brm-dec__mob">' +
         '<div class="brm-dec__mtop">' +
           '<span class="tag text-label-tag brm-dec__sec-tag">04 · Design decisions</span>' +
-          '<h2 class="text-heading-section brm-dec__heading">Design decisions</h2>' +
+          '<p class="text-heading-section brm-dec__heading" aria-hidden="true">Design decisions</p>' +
           '<div class="brm-dec__mhead">' +
             '<span class="tag text-label-tag">' + DECISIONS.length + ' decisions</span>' +
             '<span class="brm-dec__mcount" aria-hidden="true">01 / 0' + DECISIONS.length + '</span>' +

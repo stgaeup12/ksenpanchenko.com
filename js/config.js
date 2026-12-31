@@ -51,7 +51,7 @@ export const siteConfig = {
       category: "Sharda University · Enterprise UX & Design System",
       tools: "Figma · Design System · Prototyping",
       desc: "Internal talent acquisition & recruitment portal for Sharda University — unifying faculty, staff, and campus hiring in one workspace.",
-      bg: "linear-gradient(180deg, #75c2ec 0%, #b9e3f9 100%)",
+      bg: "linear-gradient(180deg, #D4E4F2 0%, #EAF1F7 100%)",
       type: "video",
       video: {
         webm: "/images/cases/hrm/site.webm",
@@ -67,7 +67,7 @@ export const siteConfig = {
       category: "FinTech · Loan Origination · Web & Mobile",
       tools: "Figma · Design System · Prototyping",
       desc: "Multi-lender loan origination platform and WhatsApp-link borrower companion for Birmaya Fintech — unifying RM ops, AI doc checks, policy matching, and e-Sign.",
-      bg: "radial-gradient(120% 90% at 50% 100%, #1E7EB8 0%, #0E5A8A 48%, #083C5D 100%)",
+      bg: "linear-gradient(180deg, #C9D5E3 0%, #E3E9F1 100%)",
       type: "video",
       video: {
         webm: "/images/cases/birmaya/site.webm",
@@ -83,7 +83,7 @@ export const siteConfig = {
       category: "Sharda Online · Unified EdTech OS & Design System",
       tools: "Figma · Design System · Prototyping",
       desc: "One student, one login: from enrolment to job offer — unifying Student, Faculty, and Enterprise journeys across 30 screens, Razorpay, BigBlueButton, verified credentials, jobs, and wellness.",
-      bg: "linear-gradient(180deg, #EC7A7A 0%, #F9C8C8 100%)",
+      bg: "linear-gradient(180deg, #C5C2BD 0%, #DBD8D3 100%)",
       type: "video",
       video: {
         webm: "/images/cases/yucampus/site.webm",
@@ -99,7 +99,7 @@ export const siteConfig = {
       category: "Real estate · Mobile app",
       tools: "Figma · Miro",
       desc: "A UX/UI concept for the Trulia real estate app — discover a home and a neighbourhood you’ll love to live in.",
-      bg: "linear-gradient(180deg, #01adbc 0%, #0196a3 100%)",
+      bg: "linear-gradient(180deg, #CCE3E5 0%, #E4F1F2 100%)",
       type: "interactive-phones",
       cover: "/images/cases/trulia/cover.webp",
       tabs: [
