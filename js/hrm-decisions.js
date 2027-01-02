@@ -19,7 +19,7 @@
       img: '/images/cases/hrm/shot-03.webp',
       alt: 'HRM Portal Resume Bank with deduplicated rows, +2 badge, and merged sources tooltip',
       change: 'Primary source shows with a +2 badge; hovering reveals every portal with dates (First / Latest CV), and full history lives in the profile.',
-      result: 'Clean table scan with zero lost attribution — filtering by Indeed still surfaces Priya Sharma.'
+      result: 'Trade-off: merging repeat applications hides individual portal rows by default — balanced with the +N hover tooltip and portal-level filtering so attribution is never lost.'
     },
     {
       num: '02',

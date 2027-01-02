@@ -18,7 +18,7 @@
       img: '/images/cases/birmaya/shot-08.png',
       alt: 'Birmaya LoanOS mobile companion trio — M0 OTP & DPDP Consent, M4 Checklist 3/4, and M8 Pre-Approved Offer',
       change: 'Added M0 OTP + DPDP 2023 consent, uniform Upload pills, per-document Replace/Delete, and a locked Submit button until 4/4 ready.',
-      result: 'Clear one-handed upload path on mobile with zero app install and live progress sync back to the RM desk.'
+      result: 'Trade-off: skipping a native app meant using a 72-hour OTP link instead of persistent login — balanced with live checklist progress and instant resume from WhatsApp.'
     },
     {
       num: '02',
@@ -334,7 +334,7 @@
     // Add view-only Figma interactive prototype button in 06 · The pages sticky left rail (uses native .cs-visit.btn)
     var sticky = pages.querySelector('.cs-pages__sticky');
     if (sticky && !sticky.querySelector('.cs-visit')) {
-      var protoUrl = 'https://www.figma.com/proto/hgJhvW1yR6x2PyAjXksSgg/Salary-OG?node-id=92-414&t=etudkeVbEngLViSv-1';
+      var protoUrl = 'https://www.figma.com/proto/hgJhvW1yR6x2PyAjXksSgg/Birmaya?node-id=166-7102&starting-point-node-id=166%3A7102&scaling=scale-down-width';
       var pBtn = document.createElement('a');
       pBtn.href = protoUrl;
       pBtn.target = '_blank';

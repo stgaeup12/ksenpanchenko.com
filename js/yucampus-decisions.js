@@ -38,7 +38,7 @@
       img: '/images/cases/yucampus/feat-analytics.png',
       alt: 'YuCampus Enterprise Reports showing dual-metric revenue and enrolment chart, learner outcomes, and wellness privacy boundary',
       change: 'Combined revenue bars with an enrolment trend line, a compact dark tooltip, outcome breakdowns, and anonymized wellness summaries.',
-      result: 'Leadership reads performance in seconds while students trust that confidential counseling stays completely private.'
+      result: 'Trade-off: hiding wellness completely would break utilization planning, so leadership gets anonymized totals only — protecting student privacy without leaving teams blind.'
     },
     {
       num: '03',
